@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Heme-Cardio MCQ Self-Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .question { margin: 15px 0; padding: 10px; border-bottom: 1px solid #ccc; }
+    .correct { background-color: #d4edda; }
+    .incorrect { background-color: #f8d7da; }
+    .answers label { display: block; }
+    #result { font-weight: bold; font-size: 18px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h2>Hematology–Cardiology Integrated MCQ Test</h2>
+  <p>Select your answers, then click <b>Submit</b>. Your answers will be checked against the key and scored automatically.</p>
+
+  <form id="quizForm">
+    <!-- Questions will be injected dynamically -->
+  </form>
+
+  <button type="button" onclick="checkAnswers()">Submit</button>
+  <div id="result"></div>
+
+<script>
+const questions = [
+  "A 52-year-old hypertensive male with inferior STEMI & IDA. Main factor for ischemia?",
+  "34F with MS, severe anemia. Reason for worsening symptoms?",
+  "45M hypertensive, high Hb/Hct, low EPO. Likely diagnosis?",
+  "60M on warfarin INR 6, bleeding. Immediate management?",
+  "25M with HOCM + anemia, target cells. Which condition worsens prognosis?",
+  "40F with MS + AF + thrombocytosis. Greatest risk?",
+  "29M SCD with chest pain, infiltrates. Likely?",
+  "70M angina + macrocytic anemia. Which correction helps?",
+  "55M prosthetic valve, fever, anemia with hemolysis. Cause?",
+  "48F with fatigue, tear drop cells, marrow fibrosis. Diagnosis?",
+  "22M long QT, Hb high. Which hematologic abnormality worsens risk?",
+  "62M angina with gastric ulcer + IDA. Why worsening angina?",
+  "28F with anemia + tachycardia. Immediate improvement?",
+  "36M on heparin, thrombocytopenia + MI. Cause?",
+  "50M splenomegaly, high WBC with myelocytes + basophils. Mutation?",
+  "60M on clopidogrel, bleeding, low platelets. Cause?",
+  "40F, severe AS + IDA. Worsening LVOT cause?",
+  "55M COPD, ↑EPO, Hb 20. Most likely?",
+  "25M bleeding, prolonged PT/aPTT corrected. Deficiency?",
+  "70M AF on warfarin INR 2.8. Develops stroke. Mechanism?",
+  "30F Hb 5g/dL, high-output state. Effect?",
+  "40M alcoholic, megaloblastic anemia, arrhythmia. Which vitamin?",
+  "20M SCD with priapism. Mechanism of VO crisis?",
+  "45M post-MI with fever, hemolysis. Mechanism?",
+  "70M with angina, marrow blasts >20%. Diagnosis?",
+  "50M long QT, high Hb + platelets. Likely?",
+  "32F IDA, flow murmur. Cause?",
+  "40M HIV on zidovudine, anemia, low retics. Mechanism?",
+  "60M diabetic, hematuria, on aspirin+clopidogrel. Cause?",
+  "25M cyanotic heart disease, Hb 22. Main risk?",
+  "45M unstable angina on UFH, thrombocytopenia. Mechanism?",
+  "70M with angina + anemia. Most likely murmur?",
+  "25M post marathon Hb 20, Hct 65, normal EPO. Diagnosis?",
+  "55M prosthetic valve on warfarin + GI bleed, INR 4.5. Management?",
+  "30M sickle cell with severe anemia, retics ↑. Cause?",
+  "60M splenomegaly, high Hb, low EPO, pruritus. Mutation?",
+  "25M chest pain, ST ↑, very high platelets. Disorder?",
+  "40M with Auer rods, WBC 50k. Diagnosis?",
+  "60M AS with acquired vWD, mucosal bleeds. Mechanism?",
+  "28F pregnant, prosthetic valve. Best anticoagulant?",
+  "20M cyanotic CHD, recurrent strokes. Mechanism?",
+  "55M angina, severe IDA. Which murmur?",
+  "35F severe IDA, angina. Pathophysiology?",
+  "50M post-MI dual antiplatelets, ICH. Which drug?",
+  "28M sickle cell with iron overload after transfusions. Complication?",
+  "65M on ACEI, anemia, high retics. Likely cause?",
+  "35M with protein C deficiency, recurrent DVT. CVS risk?",
+  "55M smoker with hematuria, Hb high, ↑EPO. Cause?",
+  "25M severe anemia, flow murmur. Which pulse?",
+  "70M anemia, splenomegaly, teardrop cells. Outcome?"
+];
+
+const options = [
+  ["Decreased coronary flow reserve","LV hypertrophy","Reduced oxygen carrying capacity","Increased viscosity"],
+  ["Increased preload","Decreased SVR","Increased CO demand","Thrombocytosis"],
+  ["Secondary polycythemia","Polycythemia vera","Relative polycythemia","EPO tumor"],
+  ["FFP","Vitamin K IV","Platelets","Stop warfarin"],
+  ["Beta-thal trait","Sickle cell trait","G6PD deficiency","Hereditary spherocytosis"],
+  ["Endocarditis","Hemorrhagic stroke","Thromboembolism","Leukemia"],
+  ["Pulm embolism","Acute chest syndrome","Acute MI","Pneumonia"],
+  ["Iron","Vit B12","Folate","EPO"],
+  ["IDA","ACD","Hemolysis due to valve","Megaloblastic"],
+  ["Aplastic","Myelofibrosis","Leukemoid","AML"],
+  ["PV","Secondary polycythemia","Relative polycythemia","Essential thrombocythemia"],
+  ["Decreased afterload","Reduced O2 delivery","Increased preload","Reflex tachy"],
+  ["Beta-blocker","Iron","Blood transfusion","Diuretics"],
+  ["HIT with thrombosis","Aspirin bleed","Anemia","Endocarditis"],
+  ["JAK2","BCR-ABL","CALR","MPL"],
+  ["Drug-induced TCP","Aplastic","ITP","TTP"],
+  ["Increased preload","Increased O2 demand","Reduced O2 delivery","Vasodilation"],
+  ["PV","Secondary polycythemia","Relative","Myelofibrosis"],
+  ["Vit K deficiency","Hemophilia A","Hemophilia B","Factor VII def"],
+  ["Subtherapeutic INR","Hypercoagulable","Embolus despite anticoag.","Aspirin resistance"],
+  ["Decreased preload","Decreased afterload","High-output HF","Low-output HF"],
+  ["Iron","Folic acid","B12","B6"],
+  ["↑RBC rigidity","Low MCV","Splenic sequestration","Low HbA2"],
+  ["Mechanical","Nutritional","Immune","↓Production"],
+  ["CML","AML","MDS","Myelofibrosis"],
+  ["PV","Secondary polycythemia","Myelofibrosis","CML"],
+  ["Valvular stenosis","Flow murmur (anemia)","Congenital shunt","Prosthetic valve"],
+  ["Marrow suppression","Hemolysis","IDA","B12 def"],
+  ["Platelet dysfunction","TCP","DIC","Vit K deficiency"],
+  ["MI","Stroke","Endocarditis","Arrhythmia"],
+  ["IgG to PF4","Direct destruction","Marrow suppression","Lent activation"],
+  ["Systolic ejection","Mid-diastolic flow","Holosystolic","Continuous"],
+  ["PV","Secondary polycythemia","Relative","Myelofibrosis"],
+  ["Vit K + PCC","Stop warfarin","Platelets","Aspirin"],
+  ["Hemolysis","Marrow suppression","IDA","B12 deficiency"],
+  ["BCR-ABL","JAK2","CALR","MPL"],
+  ["ET","PV","CML","DIC"],
+  ["AML","ALL","CML","Myelofibrosis"],
+  ["Shear stress degrading vWF","Platelet destruction","Marrow failure","Factor VII def"],
+  ["LMWH","Heparin","NOAC","Warfarin"],
+  ["Hyperviscosity from polycythemia","IDA","Low platelets","Coagulopathy"],
+  ["Flow murmur","AS","MR","PDA"],
+  ["↓O2 delivery","LVH","Spasm","Arrhythmia"],
+  ["Aspirin","Clopidogrel","Both","Warfarin"],
+  ["Hemochromatosis","Marrow suppression","Leukemia","Renal failure"],
+  ["Hemolysis from ACEI","Marrow suppression","IDA","Aplastic"],
+  ["MI","Stroke","PE","All of the above"],
+  ["RCC","PV","COPD","High altitude"],
+  ["Bounding pulse","Narrow PP","Hypotension","Pulsus paradoxus"],
+  ["AML","Cure","Regression","CML"]
+];
+
+// Answer key from your list (A=0, B=1, C=2, D=3)
+const answerKey = [
+  2,2,1,0,1,2,1,1,2,1,0,1,2,0,1,0,2,1,0,2,
+  2,1,0,0,1,0,1,0,0,1,0,1,2,0,0,1,0,0,0,0,
+  0,0,0,2,0,0,3,0,0,0
+];
+
+function buildQuiz() {
+  const form = document.getElementById('quizForm');
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.classList.add('question');
+    div.id = "q"+i;
+    div.innerHTML = `<b>Q${i+1}.</b> ${q}`;
+    const opts = document.createElement('div');
+    opts.classList.add('answers');
+    options[i].forEach((opt, j) => {
+      opts.innerHTML += `<label><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${opt}</label>`;
+    });
+    div.appendChild(opts);
+    form.appendChild(div);
+  });
+}
+function checkAnswers() {
+  let score=0;
+  questions.forEach((q,i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const div = document.getElementById("q"+i);
+    div.classList.remove("correct","incorrect");
+    if(selected) {
+      if(parseInt(selected.value)===answerKey[i]) {
+        score++;
+        div.classList.add("correct");
+      } else {
+        div.classList.add("incorrect");
+      }
+    }
+  });
+  document.getElementById("result").innerHTML = 
+    `You scored ${score} / ${questions.length}`;
+}
+buildQuiz();
+</script>
+</body>
+</html>
